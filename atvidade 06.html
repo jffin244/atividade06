@@ -1,0 +1,150 @@
+Atividade 06
+<h1><br>Jeffin</br></h1>
+Questão 01
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificação de Aprovação</title>
+</head>
+<body>
+  <h2>Verificar Aprovação do Aluno</h2>
+  <form id="formNotas">
+    <label>Nota da Prova 1:
+      <input type="number" step="0.1" id="nota1" required>
+    </label><br><br>
+
+    <label>Nota da Prova 2:
+      <input type="number" step="0.1" id="nota2" required>
+    </label><br><br>
+
+    <button type="submit">Verificar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formNotas").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Recebe as notas
+      let nota1 = parseFloat(document.getElementById("nota1").value);
+      let nota2 = parseFloat(document.getElementById("nota2").value);
+
+      // Constante de média mínima para aprovação
+      const MEDIA_APROVACAO = 7.0;
+
+      // Calcula a média
+      let media = (nota1 + nota2) / 2;
+
+      // Verifica se foi aprovado
+      let aprovado = media >= MEDIA_APROVACAO;
+
+      // Exibe no console
+      console.log("Aprovado: " + aprovado);
+
+      // Exibe na página
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Média:</strong> ${media.toFixed(2)}</p>
+        <p><strong>Aprovado:</strong> ${aprovado}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+Questão 02
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificação de Compra com Desconto</title>
+</head>
+<body>
+  <h2>Verificar Compra com Desconto</h2>
+  <form id="formCompra">
+    <label>Preço do Produto (R$):
+      <input type="number" step="0.01" id="precoProduto" required>
+    </label><br><br>
+
+    <label>Valor Disponível do Cliente (R$):
+      <input type="number" step="0.01" id="valorCliente" required>
+    </label><br><br>
+
+    <button type="submit">Verificar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formCompra").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Declaração das variáveis
+      let precoProduto = parseFloat(document.getElementById("precoProduto").value);
+      let valorCliente = parseFloat(document.getElementById("valorCliente").value);
+      const TAXA_DESCONTO = 0.10;
+
+      // Cálculo do preço final com desconto
+      let precoFinal = precoProduto - (precoProduto * TAXA_DESCONTO);
+
+      // Verificação se o cliente pode comprar
+      let compraPermitida = valorCliente >= precoFinal;
+
+      // Exibição no console
+      console.log("Compra permitida: " + compraPermitida);
+
+      // Exibição na página
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Preço com desconto:</strong> R$ ${precoFinal.toFixed(2)}</p>
+        <p><strong>Compra permitida:</strong> ${compraPermitida}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+Questão 03
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificação de Doação de Sangue</title>
+</head>
+<body>
+  <h2>Verificar Elegibilidade para Doação de Sangue</h2>
+  <form id="formDoacao">
+    <label>Idade:
+      <input type="number" id="idade" required>
+    </label><br><br>
+
+    <label>Peso (kg):
+      <input type="number" step="0.1" id="peso" required>
+    </label><br><br>
+
+    <button type="submit">Verificar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formDoacao").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Declaração das variáveis
+      let idade = parseInt(document.getElementById("idade").value);
+      let peso = parseFloat(document.getElementById("peso").value);
+      const PESO_MINIMO = 50;
+
+      // Verificação de elegibilidade
+      let aptoParaDoar = idade >= 18 && peso >= PESO_MINIMO;
+
+      // Exibição no console
+      console.log("Apto para doar: " + aptoParaDoar);
+
+      // Exibição na página
+      document.getElementById("resultado").innerHTML = `
+        <p><strong>Apto para doar:</strong> ${aptoParaDoar}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
